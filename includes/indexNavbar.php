@@ -3,15 +3,14 @@
     <div class="header-left">
       <div class="logo-container">
         <img src="http://localhost/jobportal/assets/images/logo.png" alt="logo">
-        <h3>Job Portal</h3>
+        <h3>JobifyHub</h3>
       </div>
       <nav class="navbar">
         <ul>
           <li><a href="http://localhost/jobportal/index.php">Home</a> </li>
           <li><a href="http://localhost/jobportal/findJobs.php">Find Jobs</a></li>
           <li><a href="http://localhost/jobportal/browseCompanies.php">Browse Companies</a></li>
-          <!-- <li><a href="">About Us</a></li> -->
-          <!-- <li><a href="">Contact Us</a></li> -->
+         
         </ul>
       </nav>
     </div>
@@ -32,8 +31,8 @@
         echo '</div>';
         echo '</div>';
       } else {
-        // User is not logged in, display the "Sign In" button
-        echo '<a href="http://localhost/jobportal/login.php" class="btn">Sign In</a>';
+        // User is not logged in, display the "LogIn" button
+        echo '<a href="http://localhost/jobportal/login.php#login" class="btn" >LOGIN</a>';
       }
       ?>
     </div>

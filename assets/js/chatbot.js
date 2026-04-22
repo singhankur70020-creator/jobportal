@@ -2,89 +2,269 @@ const chatbotBtn = document.querySelector(".chatbot-btn");
 const chatbotCloseBtn = document.querySelector(".close-btn");
 const chatArea = document.querySelector(".chatbox");
 const chatInput = document.querySelector(".chat-input textarea");
-const sendBtn = document.querySelector(".chat-input span");
+const sendBtn = document.querySelector("#send-btn");
 
-let messages = null;
-const API_KEY = "";
-const inputHeight = chatInput.scrollHeight;
+let messages = [];
+const API_URL = "./chat_api.php";
 
-const chatList = (message, className) => {
+const categoryMessages = {
+  jobs: "Find jobs",
+  companies: "Tell me about companies",
+  register: "How do I register?",
+  apply: "How do I apply for jobs?",
+  help: "I need help",
+  stats: "Show me statistics"
+};
+
+const formatMessage = (message) => {
+  let formatted = message.replace(/\n/g, "<br>");
+  formatted = formatted.replace(
+    /\[([^\]]+)\]\(([^)]+)\)/g,
+    '<a href="$2" target="_blank" style="color: var(--primary-color); text-decoration: underline; word-break: break-all;">$1</a>'
+  );
+  return formatted;
+};
+
+const chatList = (message, className, quickReplies = null, isTyping = false) => {
   const chatLi = document.createElement("li");
   chatLi.classList.add("chat", className);
-  let chatContent =
-    className === "outgoing"
-      ? "<p></p>"
-      : '<span class="icon"><i class="fa-regular fa-envelope"></i></span><p></p>';
-  chatLi.innerHTML = chatContent;
-  chatLi.querySelector("p").textContent = message;
+
+  if (className === "outgoing") {
+    chatLi.innerHTML = `
+      <div class="message-content">
+        <p>${formatMessage(message)}</p>
+      </div>
+    `;
+    return chatLi;
+  }
+
+  chatLi.innerHTML = `
+    <span class="icon"><i class="fa-regular fa-envelope"></i></span>
+    <div class="message-content">
+      <p>
+        ${
+          isTyping
+            ? `<span class="typing-dots"><span></span><span></span><span></span></span>`
+            : formatMessage(message)
+        }
+      </p>
+    </div>
+  `;
+
+  if (quickReplies && quickReplies.length) {
+    const quickReplyContainer = document.createElement("div");
+    quickReplyContainer.classList.add("quick-replies");
+
+    quickReplies.forEach((reply) => {
+      const button = document.createElement("button");
+      button.classList.add("quick-reply-btn");
+      button.type = "button";
+      button.textContent = reply;
+
+      button.addEventListener("click", () => {
+        chatInput.value = reply;
+        handleChat();
+      });
+
+      quickReplyContainer.appendChild(button);
+    });
+
+    chatLi.querySelector(".message-content").appendChild(quickReplyContainer);
+  }
+
   return chatLi;
 };
 
-const generateResponse = (chatElement) => {
-  const API_URL = "https://api.openai.com/v1/chat/completions";
-  const messageElement = chatElement.querySelector("p");
-
-  const formateOfRequest = {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${API_KEY}`,
-    },
-    body: JSON.stringify({
-      model: "gpt-3.5-turbo",
-      messages: [{ role: "user", content: messages }],
-    }),
-  };
-
-  fetch(API_URL, formateOfRequest)
-    .then((res) => res.json())
-    .then((data) => {
-      messageElement.textContent = data.choices[0].message.content.trim();
-    })
-    .catch(() => {
-      messageElement.classList.add("error");
-      messageElement.textContent =
-        "Hello,user there might be some issues.Please Try Again!";
-    })
-    .finally(() => chatArea.scrollTo(0, chatArea.scrollHeight));
+const scrollToBottom = () => {
+  chatArea.scrollTop = chatArea.scrollHeight;
 };
 
-const handleChat = () => {
-  messages = chatInput.value.trim();
-  if (!messages) return;
+const generateResponse = async (chatElement) => {
+  const messageElement = chatElement.querySelector("p");
+  const userMessage = messages[messages.length - 1];
 
-  chatInput.value = "";
-  chatInput.style.height = `${inputHeight}px`;
+  try {
+    const formData = new FormData();
+    formData.append("message", userMessage);
 
-  chatArea.appendChild(chatList(messages, "outgoing"));
-  chatArea.scrollTo(0, chatArea.scrollHeight);
+    const response = await fetch(API_URL, {
+      method: "POST",
+      body: formData
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    if (data.error) {
+      throw new Error(data.error);
+    }
+
+    const botReply = data.message || "I’m here to help.";
+    const quickReplies = data.quick_replies || null;
+
+    messageElement.innerHTML = formatMessage(botReply);
+    messages.push(botReply);
+    addCategoryButtons(chatElement);
+
+    if (quickReplies && quickReplies.length) {
+      const quickReplyContainer = document.createElement("div");
+      quickReplyContainer.classList.add("quick-replies");
+
+      quickReplies.forEach((reply) => {
+        const button = document.createElement("button");
+        button.classList.add("quick-reply-btn");
+        button.type = "button";
+        button.textContent = reply;
+
+        button.addEventListener("click", () => {
+          chatInput.value = reply;
+          handleChat();
+        });
+
+        quickReplyContainer.appendChild(button);
+      });
+
+      chatElement.querySelector(".message-content").appendChild(quickReplyContainer);
+    }
+  } catch (error) {
+    console.error("Error:", error);
+    messageElement.classList.add("error");
+
+    let errorMessage = "Sorry, I’m unable to respond right now. ";
+
+    if (error.message.includes("JSON")) {
+      errorMessage += "There is a response format issue on the server.";
+    } else if (error.message.includes("HTTP")) {
+      errorMessage += "The server is currently unavailable. Please try again shortly.";
+    } else {
+      errorMessage += "Please try again or choose one of the quick actions.";
+    }
+
+    messageElement.innerHTML = errorMessage;
+  } finally {
+    scrollToBottom();
+  }
+};
+
+const handleChat = (message = null) => {
+  const userMessage = message || chatInput.value.trim();
+  if (!userMessage) return;
+
+  if (!message) {
+    chatInput.value = "";
+    chatInput.style.height = "52px";
+  }
+
+  messages.push(userMessage);
+
+  const outgoingChat = chatList(userMessage, "outgoing");
+  chatArea.appendChild(outgoingChat);
+  scrollToBottom();
 
   setTimeout(() => {
-    const incomingChatLi = chatList("...", "incoming");
-    chatArea.appendChild(incomingChatLi);
-    chatArea.scrollTo(0, chatArea.scrollHeight);
-    generateResponse(incomingChatLi);
-  }, 100);
+    const incomingTyping = chatList("", "incoming", null, true);
+    chatArea.appendChild(incomingTyping);
+    scrollToBottom();
+    generateResponse(incomingTyping);
+  }, 500);
 };
 
-chatInput.addEventListener("input", () => {
-  chatInput.style.height = `${inputHeight}px`;
-  chatInput.style.height = `${chatInput.scrollHeight}px`;
-});
+const initializeCategoryButtons = () => {
+  const categoryButtons = document.querySelectorAll(".category-btn");
 
-sendBtn.addEventListener("click", handleChat);
+  categoryButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const category = button.getAttribute("data-category");
+      const message = categoryMessages[category];
+      if (message) handleChat(message);
+    });
+  });
+};
 
-chatbotBtn.addEventListener("click", () =>
-  document.body.classList.toggle("show-chatbot")
-);
+const addCategoryButtons = (chatElement) => {
 
-chatbotCloseBtn.addEventListener("click", () =>
-  document.body.classList.remove("show-chatbot")
-);
+  const oldCategories = document.querySelectorAll(".categories-container");
+  oldCategories.forEach(el => el.remove());
 
-chatInput.addEventListener("keydown", (e) => {
-  if (e.key === "Enter" && !e.shiftKey && window.innerWidth > 800) {
-    e.preventDefault();
-    handleChat();
+  const container = document.createElement("div");
+  container.classList.add("categories-container");
+
+  const label = document.createElement("p");
+  label.classList.add("categories-label");
+  label.textContent = "Quick Actions";
+
+  const grid = document.createElement("div");
+  grid.classList.add("categories-grid");
+
+  const categories = [
+    { key: "jobs", icon: "fa-briefcase", text: "Find Jobs" },
+    { key: "companies", icon: "fa-building", text: "Companies" },
+    { key: "register", icon: "fa-user-plus", text: "Register" },
+    { key: "apply", icon: "fa-file-alt", text: "Apply Now" },
+    { key: "help", icon: "fa-circle-question", text: "Help Center" },
+    { key: "stats", icon: "fa-chart-simple", text: "Statistics" }
+  ];
+
+  categories.forEach(cat => {
+    const btn = document.createElement("button");
+    btn.classList.add("category-btn");
+    btn.setAttribute("data-category", cat.key);
+
+    btn.innerHTML = `
+      <i class="fa-solid ${cat.icon}"></i>
+      <span>${cat.text}</span>
+    `;
+
+    btn.addEventListener("click", () => {
+      const message = categoryMessages[cat.key];
+      if (message) handleChat(message);
+    });
+
+    grid.appendChild(btn);
+  });
+
+  container.appendChild(label);
+  container.appendChild(grid);
+
+  chatElement.querySelector(".message-content").appendChild(container);
+};
+
+const initializeChatbot = () => {
+  initializeCategoryButtons();
+
+  chatInput.addEventListener("input", () => {
+    chatInput.style.height = "52px";
+    chatInput.style.height = `${Math.min(chatInput.scrollHeight, 140)}px`;
+  });
+
+  sendBtn.addEventListener("click", () => handleChat());
+
+  chatbotBtn.addEventListener("click", () => {
+    const isOpen = document.body.classList.contains("show-chatbot");
+    document.body.classList.toggle("show-chatbot");
+    chatbotBtn.classList.toggle("active", !isOpen);
+
+    if (!isOpen) {
+      setTimeout(() => chatInput.focus(), 250);
+    }
+  });
+
+  if (chatbotCloseBtn) {
+    chatbotCloseBtn.addEventListener("click", () => {
+      document.body.classList.remove("show-chatbot");
+      chatbotBtn.classList.remove("active");
+    });
   }
-});
+
+  chatInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      handleChat();
+    }
+  });
+};
+
+document.addEventListener("DOMContentLoaded", initializeChatbot);
