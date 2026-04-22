@@ -50,7 +50,7 @@
             <div class="container glassmorphism">
               <div class="banner-headline-text-part">
                 <div class="profile-container">
-                  <img src="http://localhost/jobportal/assets/images/<?php echo $row1['profile_pic'] ?>" alt="">
+                  <img src="./assets/images/<?php echo $row1['profile_pic'] ?>" alt="">
                 </div>
                 <div class="job-info-container">
                   <h3> <?php echo $row['jobtitle'] ?> </h3>
@@ -77,7 +77,7 @@
       <div class="company-details-page-content">
         <div class="company-details-page-content-left-side">
           <div class="image-container">
-            <img src="http://localhost/jobportal/assets/images/aboutJob.jpg" alt="">
+            <img src="./assets/images/aboutJob.jpg" alt="">
           </div>
           <div class="job-details-jobs-description">
             <div class="headline">

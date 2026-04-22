@@ -40,21 +40,21 @@
               <div class="icon-box-circle">
                 <div class="icon-box-circle-inner"><i class="fa-solid fa-user-plus"></i></div>
               </div>
-              <h3><a href="http://localhost/jobportal/login.php#register">Create Account</a></h3>
+              <h3><a href="./login.php#register">Create Account</a></h3>
               <p>Create your account and get access to a world of job opportunities.</p>
             </div>
             <div class="icon-box">
               <div class="icon-box-circle">
                 <div class="icon-box-circle-inner"><i class="fa-solid fa-file-arrow-up"></i></i></div>
               </div>
-              <h3><a href="http://localhost/jobportal/login.php#login">Upload Resume</a></h3>
+              <h3><a href="./login.php#login">Upload Resume</a></h3>
               <p>Showcase your skills and experience by uploading your resume.</p>
             </div>
             <div class="icon-box">
               <div class="icon-box-circle">
                 <div class="icon-box-circle-inner"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
               </div>
-              <h3><a href="http://localhost/jobportal/findjobs.php">Search Jobs<a></h3>
+              <h3><a href="./findjobs.php">Search Jobs</a></h3>
               <p>Find your desired jobs using our advanced search options</p>
             </div>
             <div class="icon-box">

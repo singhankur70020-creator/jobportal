@@ -11,8 +11,8 @@
   <!--<link rel="stylesheet" href="../assets/css/styles.css">
   <link rel="stylesheet" href="../assets/css/responsive.css">
   -->
-  <link rel="stylesheet" href="http://localhost/jobportal/assets/css/styles.css?v=<?php echo time(); ?>">
-  <link rel="stylesheet" href="http://localhost/jobportal/assets/css/responsive.css?v=<?php echo time(); ?>">
+  <link rel="stylesheet" href="./assets/css/styles.css?v=<?php echo time(); ?>">
+  <link rel="stylesheet" href="./assets/css/responsive.css?v=<?php echo time(); ?>">
 
   
 

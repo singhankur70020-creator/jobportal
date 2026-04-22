@@ -41,7 +41,7 @@
             <div class="container glassmorphism">
               <div class="banner-headline-text-part">
                 <div class="profile-container">
-                  <img src="http://localhost/jobportal/assets/images/<?php echo $row['profile_pic'] ?>" alt="">
+                  <img src="./assets/images/<?php echo $row['profile_pic'] ?>" alt="">
                 </div>
                 <div class="job-info-container">
                   <h3> <?php echo $row['companyname'] ?> </h3>

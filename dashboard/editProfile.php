@@ -41,9 +41,9 @@
               <div class="change-image-container">
                 <?php if ($row['profile_pic'] != '') :
                 ?>
-                  <img class="profile-pic" src="http://localhost/jobportal/assets/images/<?php echo $row['profile_pic'] ?>" alt="" />
+                  <img class="profile-pic" src="../assets/images/<?php echo $row['profile_pic'] ?>" alt="" />
                 <?php else : ?>
-                  <img class="profile-pic" src="http://localhost/jobportal/assets/images/user.png" alt="" />
+                  <img class="profile-pic" src="../assets/images/user.png" alt="" />
                 <?php endif; ?>
               </div>
               <form method="post" class="change-image-form" action="../process/changePic.php" enctype="multipart/form-data">

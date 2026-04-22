@@ -211,7 +211,7 @@ function getChatbotResponse($message, $conn) {
                     $response .= "   📍 {$job['location']}\n\n";
                     $count++;
                 }
-                $response .= "🔗 [View All Job Listings](http://localhost/jobportal/findjobs.php)\n\n";
+                $response .= "🔗 [View All Job Listings](./findjobs.php)\n\n";
                 $response .= "Would you like to see more details about these positions?";
                 return [
                     'type' => 'job_search_results', 
@@ -222,7 +222,7 @@ function getChatbotResponse($message, $conn) {
             } else {
                 return [
                     'type' => 'job_search_results', 
-                    'message' => "I couldn't find jobs matching your criteria. Try different keywords or browse all jobs:\n\n🔗 [View All Job Listings](http://localhost/jobportal/findjobs.php)"
+                    'message' => "I couldn't find jobs matching your criteria. Try different keywords or browse all jobs:\n\n🔗 [View All Job Listings](./findjobs.php)"
                 ];
             }
         }
@@ -240,7 +240,7 @@ function getChatbotResponse($message, $conn) {
                 $response .= "   📍 {$job['location']}\n\n";
                 $count++;
             }
-            $response .= "🔗 [View All Job Listings](http://localhost/jobportal/findjobs.php)\n\n";
+            $response .= "🔗 [View All Job Listings](./findjobs.php)\n\n";
             $response .= "Would you like to see more details about these positions?";
             return [
                 'type' => 'job_search_results', 
