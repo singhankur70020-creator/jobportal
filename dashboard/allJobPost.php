@@ -1,6 +1,6 @@
 <?php include "../includes/conn.php"; ?>
 
-<?php include "../includes/indexHeader.php" ?>
+<?php include "../includes/dashboardHeader.php" ?>
 
 <body>
   <?php include "../includes/indexNavbar.php" ?>
@@ -64,12 +64,12 @@
                               <tr>
                                 <td>" . $i . "</td>
                                 <td>" . $row['jobtitle'] . "</td>
-                                <td>" . $industry[0] . "</td>
-                                <td>" . $job_status[0] . "</td>
+                                <td>" . ($industry[0] ?? 'N/A') . "</td>
+                                <td>" . ($job_status[0] ?? 'N/A') . "</td>
                                 <td>" . $row['minimumsalary'] . " - " . $row['maximumsalary'] . "</td>
-                                <td>" . $state_id[0] . "</td>
-                                <td>" . $city_id[0] . "</td>
-                                <td>" . $company[0] . "</td>
+                                <td>" . ($state_id[0] ?? 'N/A') . "</td>
+                                <td>" . ($city_id[0] ?? 'N/A') . "</td>
+                                <td>" . ($company[0] ?? 'N/A') . "</td>
                                 <td class='action-button' ><a class='btn btn-optional' href='../jobDetails.php?key=" . $hash . "&id=" . $job_id . "'>View</a>
                                 <a href='../process/deleteJobs.php?key=" . $hash . "&id=" . $job_id . "&page=admin-control' class='btn btn-optional'>Remove </a> 
                                 </td>

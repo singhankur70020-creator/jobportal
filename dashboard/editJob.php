@@ -1,5 +1,5 @@
 <?php include "../includes/conn.php"; ?>
-<?php include "../includes/indexHeader.php"; ?>
+<?php include "../includes/dashboardHeader.php"; ?>
 
 <body>
   <?php include "../includes/indexNavbar.php"; ?>

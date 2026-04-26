@@ -32,7 +32,7 @@
     $row3 = $query3->fetch_assoc();
 
     // education info
-    $education_id = $row['edu_qualification'];
+    $education_id = $conn->real_escape_string($row['edu_qualification']);
     $sql4 =  "SELECT * FROM education WHERE id = '$education_id'";
     $query4 = $conn->query($sql4);
     $row4 = $query4->fetch_assoc();
@@ -57,16 +57,16 @@
                   <div class="others-info">
                     <div class="company-name-info">
                       <i class="fa-solid fa-briefcase"></i>
-                      <span> <?php echo $row1['companyname'] ?> </span>
+                      <span> <?php echo $row1['companyname'] ?? 'Unknown Company' ?> </span>
                     </div>
                     <div class="job-status">
                       <i class="fa-solid fa-briefcase"></i>
-                      <span> <?php echo $jobtype['type'] ?> </span>
+                      <span> <?php echo $jobtype['type'] ?? 'Unknown' ?> </span>
                     </div>
                   </div>
                   <div class="location-info">
                     <i class="fa-solid fa-location-dot"></i>
-                    <span><?php echo $row2['name'] . ", " . $row3['name'] ?></span>
+                    <span><?php echo ($row2['name'] ?? 'Unknown') . ", " . ($row3['name'] ?? 'Unknown') ?></span>
                   </div>
                 </div>
               </div>

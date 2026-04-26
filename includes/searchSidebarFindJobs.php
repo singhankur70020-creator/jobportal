@@ -15,19 +15,21 @@
   </div>
   <div class="location-search-container">
     <div class="search-form-container">
-      <form method="post" action="../searchJob.php">
+      <form method="get" action="">
         <div class="input-group">
           <label for="location-keyword">Location</label>
           <div class="line line-light line-light-left"></div>
           <div class="select-container">
-            <select id="select-category" name="location-search">
+            <select id="select-category" name="location">
               <option value="">All Location</option>
               <?php
               $districtOrCitySql = "SELECT * from districts_or_cities";
               $districtOrCityQuery = $conn->query($districtOrCitySql);
+              $selectedLocation = isset($_GET['location']) ? $_GET['location'] : '';
               while ($districtOrCity = $districtOrCityQuery->fetch_assoc()) {
+                $selected = ($selectedLocation == $districtOrCity['id']) ? 'selected' : '';
               ?>
-                <option value="<?php echo $districtOrCity['id'] ?>"><?php echo $districtOrCity['name'] ?></option>
+                <option value="<?php echo $districtOrCity['id'] ?>" <?php echo $selected; ?>><?php echo $districtOrCity['name'] ?></option>
               <?php } ?>
             </select>
             <span class="custom-arrow"></span>

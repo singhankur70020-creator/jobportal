@@ -34,8 +34,23 @@
           <h3>Jobs Listing Results</h3>
         </div>
         <?php
+        // Display active filter message
+        $locationFilter = isset($_GET['location']) ? $_GET['location'] : '';
+        if (!empty($locationFilter)) {
+          $locationName = $conn->query("SELECT name from districts_or_cities where id = '$locationFilter'")->fetch_assoc();
+          echo '<div class="filter-indicator" style="padding: 10px 15px; background: #e8f5e9; border-left: 4px solid #4caf50; margin-bottom: 15px; border-radius: 4px;">';
+          echo '<i class="fa-solid fa-location-dot" style="color: #4caf50; margin-right: 8px;"></i>';
+          echo 'Showing jobs in: <strong>' . $locationName['name'] . '</strong>';
+          echo ' <a href="findJobs.php" style="color: #666; margin-left: 10px; text-decoration: underline; font-size: 0.9em;">Clear filter</a>';
+          echo '</div>';
+        }
 
-        $sql = "SELECT * from job_post  order by createdat desc";
+        // Check if location filter is applied
+        if (!empty($locationFilter)) {
+          $sql = "SELECT * from job_post WHERE city_id = '$locationFilter' order by createdat desc";
+        } else {
+          $sql = "SELECT * from job_post order by createdat desc";
+        }
         $result = $conn->query($sql);
 
         while ($row = $result->fetch_assoc()) {

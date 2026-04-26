@@ -1,6 +1,5 @@
 <?php
 include '../includes/session.php';
-include '../includes/jobportal.php'; // Ensure your DB connection is included
 
 // Check if login button was clicked
 if (isset($_POST['loginbtn'])) {
@@ -67,11 +66,11 @@ if (isset($_POST['loginbtn'])) {
                 if (empty($row['fullname']) || empty($row['gender']) || empty($row['dob']) || empty($row['address'])) {
                     $_SESSION['message'] = 'You have logged in successfully. Click on Edit Details to update your profile.';
                     $_SESSION['messagetype'] = 'success';
-                    header('location: ../index.php');
+                    header('location: ../dashboard/dashboard.php');
                 } else {
                     $_SESSION['message'] = 'You have logged in successfully.';
                     $_SESSION['messagetype'] = 'success';
-                    header('location: ../index.php');
+                    header('location: ../dashboard/dashboard.php');
                 }
                 exit();
             }

@@ -13,7 +13,7 @@
         <div class="intro-banner-content">
           <div class="container  glassmorphism">
             <div class="banner-headline-text-part">
-              <h3 style="color:yellow;">Welcome to JobifyHub</h3>
+              <h3>Welcome to JobifyHub</h3>
               <div class="line line-dark"></div>
               <p> Find your dream job. Explore exciting opportunities.</p>
               <div>
